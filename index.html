@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage | Education Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>EduManage</h1>
+        <p>Education Management System</p>
+    </div>
+    <span class="admin-label">Admin Panel</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>MAIN MENU</h3>
+        <button class="nav-btn active" onclick="showPage('dashboard', this)">Dashboard</button>
+        <button class="nav-btn" onclick="showPage('students', this)">Students</button>
+        <button class="nav-btn" onclick="showPage('teachers', this)">Teachers</button>
+        <button class="nav-btn" onclick="showPage('courses', this)">Courses</button>
+        <button class="nav-btn" onclick="showPage('attendance', this)">Attendance</button>
+        <button class="nav-btn" onclick="showPage('results', this)">Results</button>
+        <button class="nav-btn" onclick="showPage('reports', this)">Reports</button>
+        <button class="nav-btn" onclick="showPage('settings', this)">Settings</button>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+            <h2>Dashboard Overview</h2>
+            <p class="subtitle">Welcome to your Education Management System.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <p>Total Students</p>
+                    <h2 id="studentCount">0</h2>
+                </div>
+                <div class="stat-card purple">
+                    <p>Total Teachers</p>
+                    <h2 id="teacherCount">0</h2>
+                </div>
+                <div class="stat-card green">
+                    <p>Total Courses</p>
+                    <h2 id="courseCount">0</h2>
+                </div>
+                <div class="stat-card orange">
+                    <p>Attendance Records</p>
+                    <h2 id="attendanceCount">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>System Information</h3>
+                <p>Manage students, teachers, courses, attendance and examination results from one application.</p>
+                <p class="small-note">Your records are saved automatically in this browser.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button onclick="showPage('students')">Manage Students</button>
+                    <button onclick="showPage('attendance')">Manage Attendance</button>
+                    <button onclick="showPage('results')">Manage Results</button>
+                    <button onclick="showPage('reports')">View Reports</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="students" class="page" hidden>
+            <h2>Student Management</h2>
+            <div class="panel">
+                <h3>Add New Student</h3>
+                <form id="studentForm">
+                    <input id="studentName" placeholder="Student Name" required>
+                    <input id="studentUSN" placeholder="Student USN" required>
+                    <button type="submit">Add Student</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Student Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>USN</th><th>Action</th></tr></thead>
+                        <tbody id="studentList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEACHERS -->
+        <section id="teachers" class="page" hidden>
+            <h2>Teacher Management</h2>
+            <div class="panel">
+                <h3>Add New Teacher</h3>
+                <form id="teacherForm">
+                    <input id="teacherName" placeholder="Teacher Name" required>
+                    <input id="teacherSubject" placeholder="Subject" required>
+                    <button type="submit">Add Teacher</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Teacher Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Subject</th><th>Action</th></tr></thead>
+                        <tbody id="teacherList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSES -->
+        <section id="courses" class="page" hidden>
+            <h2>Course Management</h2>
+            <div class="panel">
+                <h3>Add New Course</h3>
+                <form id="courseForm">
+                    <input id="courseName" placeholder="Course Name" required>
+                    <input id="courseCode" placeholder="Course Code" required>
+                    <button type="submit">Add Course</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Course Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Course Name</th><th>Course Code</th><th>Action</th></tr></thead>
+                        <tbody id="courseList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page" hidden>
+            <h2>Attendance Management</h2>
+            <div class="panel">
+                <h3>Mark Attendance</h3>
+                <form id="attendanceForm">
+                    <input id="attendanceUSN" placeholder="Registered Student USN" required>
+                    <select id="attendanceStatus">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                    <button type="submit">Save Attendance</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Attendance Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>USN</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+                        <tbody id="attendanceList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results" class="page" hidden>
+            <h2>Examination Results</h2>
+            <div class="panel">
+                <h3>Add Student Result</h3>
+                <form id="resultForm">
+                    <input id="resultUSN" placeholder="Registered Student USN" required>
+                    <input id="resultMarks" type="number" placeholder="Marks (0-100)" min="0" max="100" required>
+                    <button type="submit">Save Result</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Result Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>USN</th><th>Marks</th><th>Grade</th><th>Action</th></tr></thead>
+                        <tbody id="resultList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page" hidden>
+            <h2>Reports</h2>
+            <div class="panel">
+                <h3>Education Management Summary</h3>
+                <div id="reportSummary"></div>
+                <button type="button" onclick="printReport()">Print / Save as PDF</button>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page" hidden>
+            <h2>Settings</h2>
+            <div class="panel">
+                <h3>Application Information</h3>
+                <p><b>Application:</b> EduManage</p>
+                <p><b>Project:</b> Education Management System</p>
+                <p><b>Technology:</b> HTML, CSS, JavaScript</p>
+                <p><b>Storage:</b> Browser Local Storage</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    <p>EduManage | Education Management System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
